@@ -109,8 +109,8 @@ else:
         reason = "the chase was shortened or an over was miscounted, so the 120-ball clock doesn't apply"
     st.info(f"No win-chance line: {reason}.")
 
-projections = load.projections()
-first = md[md.innings == 1].merge(projections[projections.match_id == match_id], on=["match_id", "over", "ball_seq"])
+projection = pd.read_parquet(load.DATA / "projections.parquet", filters=[("match_id", "==", match_id)])
+first = md[md.innings == 1].merge(projection, on=["match_id", "over", "ball_seq"])
 if len(first):
     st.subheader("Projected first-innings score")
     final = int(row.inn1_runs)

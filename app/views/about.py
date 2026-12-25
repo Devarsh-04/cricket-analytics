@@ -1,3 +1,5 @@
+import json
+
 import altair as alt
 import pandas as pd
 import streamlit as st
@@ -47,7 +49,7 @@ st.caption("Adding the ground or the season made predictions worse, so the final
            "Adding the competition helped slightly; it is the next thing to try.")
 
 st.subheader("How good are the projected first-innings scores?")
-projection = load.projection_metrics()["test"]
+projection = json.loads((load.DATA / "projection_metrics.json").read_text())["test"]
 model = projection["model"]
 st.markdown(
     "A second model projects the first-innings total from the score, balls left, wickets in hand and run rate. "
