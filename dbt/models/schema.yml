@@ -37,6 +37,12 @@ models:
         data_tests: [not_null]
       - name: wickets_in_hand
         data_tests: [not_null]
+  - name: first_innings_states
+    columns:
+      - name: match_id
+        data_tests: [not_null]
+      - name: final_total
+        data_tests: [not_null]
   - name: stg_all_matches
     columns:
       - name: match_id

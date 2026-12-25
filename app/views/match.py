@@ -109,6 +109,33 @@ else:
         reason = "the chase was shortened or an over was miscounted, so the 120-ball clock doesn't apply"
     st.info(f"No win-chance line: {reason}.")
 
+projections = load.projections()
+first = md[md.innings == 1].merge(projections[projections.match_id == match_id], on=["match_id", "over", "ball_seq"])
+if len(first):
+    st.subheader("Projected first-innings score")
+    final = int(row.inn1_runs)
+    first["ball"] = first.is_legal.cumsum().clip(lower=1)
+    first["score"] = first.runs_total.cumsum().astype(str) + "/" + first.is_wicket.cumsum().astype(str)
+    first["over_ball"] = first.over.astype(str) + "." + first.groupby("over").is_legal.cumsum().astype(str)
+
+    p1, p2 = st.columns([1, 3])
+    after_10 = first[first.ball >= 60]
+    if len(after_10):
+        at = after_10.iloc[0]
+        p1.metric("Projected after 10 overs", int(at.mid))
+        p1.caption(f"Likely range {int(at.low)} to {int(at.high)}. {defending} finished on {final}.")
+    x = alt.X("ball:Q", title="Legal ball of the first innings", scale=alt.Scale(domain=[0, 120]))
+    tooltip = [alt.Tooltip("over_ball:N", title="Over"), "score", alt.Tooltip("mid:Q", title="Projected"),
+               alt.Tooltip("low:Q", title="Low"), alt.Tooltip("high:Q", title="High")]
+    band = alt.Chart(first).mark_area(color=load.DEFEND_COLOUR, opacity=0.2).encode(
+        x=x, y=alt.Y("low:Q", title="Projected total", scale=alt.Scale(zero=False)), y2="high:Q", tooltip=tooltip)
+    mid = alt.Chart(first).mark_line(color=load.DEFEND_COLOUR, strokeWidth=2.5).encode(x=x, y="mid:Q", tooltip=tooltip)
+    actual = alt.Chart(pd.DataFrame({"y": [final]})).mark_rule(strokeDash=[4, 4], color="gray", strokeWidth=2).encode(y="y:Q")
+    p2.altair_chart(band + mid + actual, width="stretch")
+    p2.caption("The line is the projected final score after each ball, and the band is the likely range. "
+               "The dashed line is the actual total."
+               + ("" if row.in_test else " The model learned from matches of this era, including this one."))
+
 if len(md):
     st.subheader("Runs per over")
     rpo = stats.runs_per_over(md)

@@ -38,6 +38,16 @@ def calibration() -> pd.DataFrame:
 
 
 @st.cache_data
+def projections() -> pd.DataFrame:
+    return pd.read_parquet(DATA / "projections.parquet")
+
+
+@st.cache_data
+def projection_metrics() -> dict:
+    return json.loads((DATA / "projection_metrics.json").read_text())
+
+
+@st.cache_data
 def players() -> pd.DataFrame:
     return pd.read_parquet(DATA / "player_value.parquet")
 

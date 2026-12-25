@@ -42,12 +42,24 @@ def test_match_page_with_wp():
     assert "Starting win chance" in [m.label for m in at.metric]
 
 
+def test_match_page_projection():
+    at = page("views/match.py", id="1535465")
+    assert not at.exception
+    balls = pd.read_parquet("app/data/deliveries.parquet").query("match_id == '1535465' and innings == 1")
+    tenth = balls[balls.is_legal.cumsum() == 60].iloc[0]
+    p = pd.read_parquet("app/data/projections.parquet").query(
+        "match_id == '1535465' and over == @tenth.over and ball_seq == @tenth.ball_seq").iloc[0]
+    assert {m.label: m.value for m in at.metric}["Projected after 10 overs"] == str(p.mid)
+    assert f"Likely range {p.low} to {p.high}." in text(at)
+
+
 def test_match_page_tie():
     m = pd.read_parquet("app/data/matches.parquet")
     tie = m[(m.outcome == "tie") & m.inn2_runs.notna()].match_id.iloc[0]
     at = page("views/match.py", id=tie)
     assert not at.exception
     assert any("No win-chance line" in i.value for i in at.info)
+    assert "Projected first-innings score" not in text(at)
 
 
 def test_match_page_bad_id():

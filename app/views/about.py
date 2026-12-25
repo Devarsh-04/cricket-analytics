@@ -46,6 +46,24 @@ st.dataframe(
 st.caption("Adding the ground or the season made predictions worse, so the final model leaves them out. "
            "Adding the competition helped slightly; it is the next thing to try.")
 
+st.subheader("How good are the projected first-innings scores?")
+projection = load.projection_metrics()["test"]
+model = projection["model"]
+st.markdown(
+    "A second model projects the first-innings total from the score, balls left, wickets in hand and run rate. "
+    "It works relative to the average total in that competition over the previous year, because scoring keeps "
+    f"rising. On {model['matches']} matches from 2025–26, the middle projection missed by **{model['mae']:.1f} runs** on "
+    f"average, and the real total landed inside the likely range **{model['in_range']:.0%}** of the time (the aim is 80%)."
+)
+st.dataframe(
+    pd.DataFrame(projection).T[["mae", "mae_after_6", "mae_after_10", "mae_after_15"]].astype(float).round(1)
+    .rename(index={"run_rate": "Current run rate", "linear": "Linear model with interactions", "model": "Projection model"},
+            columns={"mae": "All balls", "mae_after_6": "After 6 overs", "mae_after_10": "After 10 overs",
+                     "mae_after_15": "After 15 overs"}),
+)
+st.caption("Average miss in runs, so lower is better. A well-built linear model is just as accurate on average; "
+           "the projection model adds the likely range.")
+
 st.subheader("Which players move chases the most?")
 st.caption(
     "Each ball's change in win chance is credited to the batter (+) and the bowler (−). Only batters chasing "
