@@ -23,8 +23,8 @@ with c1.container(border=True):
         f"Before that it was {before['won']} of {before['n']}. Big totals are no longer safe."
     )
 with c2.container(border=True):
-    st.metric("Win-chance swing per death-over ball", f"{swing['death']} pts",
-              f"vs {swing['powerplay']} in the powerplay, {swing['middle']} in the middle",
+    st.metric("Swing per death-over ball", f"{swing['death']} pts",
+              f"vs {swing['powerplay']} powerplay, {swing['middle']} middle",
               delta_color="off", delta_arrow="off")
     st.caption("Each ball in overs 16–20 moves the chasing side's win chance the most. "
                "Measured on 2025–26 matches the model never trained on.")

@@ -1,8 +1,12 @@
 # T20 Chase Win Probability
 
+[![tests](https://github.com/Devarsh-04/cricket-analytics/actions/workflows/tests.yml/badge.svg)](https://github.com/Devarsh-04/cricket-analytics/actions/workflows/tests.yml)
+
 Ball-by-ball win probability for T20 chases (IPL, BBL and men's T20Is) built from 1.27M deliveries. It is a tested SQL pipeline feeding a calibrated model, with player value built on top.
 
 **Live app:** [devarsh-cricket-winprob.streamlit.app](https://devarsh-cricket-winprob.streamlit.app) · **Findings:** [MEMO.md](MEMO.md)
+
+If the app is asleep, click the wake button. It takes about a minute to start.
 
 ![Match page: win chance through a chase, with wickets and turning points](docs/match-page.jpg)
 
@@ -18,7 +22,7 @@ The model was trained on matches before 2025 and tested on 40,387 balls from the
 The model beats the baseline in every competition: IPL 0.148 vs 0.160, BBL 0.149 vs 0.156, T20I 0.104 vs 0.112.
 
 Headline findings (details in the [memo](MEMO.md)):
-- Since 2023, IPL teams chase 200+ successfully 32% of the time, up from 16%. Even retrained through 2024, the model underrates 2025–26 chasers (IPL: 41% predicted vs 56% won), in line with the Impact Player rule and still-rising scores.
+- Since 2023, IPL teams chase 200+ successfully 32% of the time, up from 15%. Even retrained through 2024, the model underrates 2025–26 chasers (IPL: 41% predicted vs 56% won), in line with the Impact Player rule and still-rising scores.
 - Death-over balls swing a chase 1.6× more than earlier balls, but the middle overs carry the largest share of total swing (42%).
 - Venue and season made the model *worse* on validation data. This is likely because the target already reflects them, and because venue is sparse enough to overfit.
 

@@ -21,7 +21,7 @@ A ball in the last five overs moves the result about 1.6× more than an earlier 
 
 | IPL | Avg. target | Targets of 200+ chased successfully |
 |---|---|---|
-| Before 2023 | 164 | 16% (15 of 97) |
+| Before 2023 | 164 | 15% (15 of 97) |
 | 2023 onward | **191** | **32%** (40 of 124) |
 
 Even after retraining on everything up to the end of 2024, the model still trails reality on 2025–26 matches. At the start of a 200+ chase it gives the chasing side 17%; they won 30% of the time (118 chases, all competitions). Across all test balls, IPL predictions average 41% while chasing teams actually won 56%. BBL shows a similar gap (51% vs 63%), T20Is a smaller one (43% vs 47%). The IPL jump lines up with the Impact Player rule (2023), which adds a specialist batter to every innings, and scoring has kept rising since.
